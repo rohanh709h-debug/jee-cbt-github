@@ -8,8 +8,7 @@ jobs:
       - name: Build unsigned IPA
         run: |
           APP=Payload/JEECBT.app
-          mkdir -p $APP/www
-          cp -R index.html papers $APP/www/
+          mkdir -p $APP
           cat > main.swift <<'SWIFT'
           import UIKit
           import WebKit
@@ -25,23 +24,8 @@ jobs:
               }
           }
 
-          class Bundled: NSObject, WKURLSchemeHandler {
-              func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
-                  guard let url = task.request.url, let root = Bundle.main.resourceURL?.appendingPathComponent("www") else { return }
-                  let path = url.path.count > 1 ? String(url.path.dropFirst()) : "index.html"
-                  let data = try? Data(contentsOf: root.appendingPathComponent(path))
-                  let types = ["html": "text/html; charset=utf-8", "json": "application/json"]
-                  let response = HTTPURLResponse(url: url, statusCode: data == nil ? 404 : 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": types[url.pathExtension] ?? "application/octet-stream"])!
-                  task.didReceive(response)
-                  task.didReceive(data ?? Data())
-                  task.didFinish()
-              }
-
-              func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
-          }
-
           class WebController: UIViewController, WKUIDelegate, WKNavigationDelegate, WKDownloadDelegate {
-              let site = URL(string: "app://localhost/index.html")!
+              let site = URL(string: "https://jee-cbt.rohanh6609.workers.dev/")!
               var web: WKWebView!
               var saved: URL?
 
@@ -50,9 +34,7 @@ jobs:
               override func viewDidLoad() {
                   super.viewDidLoad()
                   view.backgroundColor = .black
-                  let config = WKWebViewConfiguration()
-                  config.setURLSchemeHandler(Bundled(), forURLScheme: "app")
-                  web = WKWebView(frame: .zero, configuration: config)
+                  web = WKWebView(frame: .zero, configuration: WKWebViewConfiguration())
                   web.isOpaque = false
                   web.backgroundColor = .black
                   web.uiDelegate = self
@@ -97,7 +79,7 @@ jobs:
               }
 
               func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
-                  _ = show("Could not open the app.", [UIAlertAction(title: "Retry", style: .default) { _ in webView.load(URLRequest(url: self.site)) }])
+                  _ = show("Could not open the site. Check your internet.", [UIAlertAction(title: "Retry", style: .default) { _ in webView.load(URLRequest(url: self.site)) }])
               }
 
               func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
