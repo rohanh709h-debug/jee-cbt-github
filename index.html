@@ -1,0 +1,267 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="color-scheme" content="light"><meta name="theme-color" content="#0a0f1c"><title>JEE practice CBT</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px Verdana,Arial,sans-serif;color:#222}
+header{background:#4e85c5;color:#fff;padding:12px 16px;display:flex;justify-content:space-between;gap:8px;align-items:center;min-height:56px}
+main{padding:16px}button{font:inherit;padding:9px 14px;border:1px solid #999;background:#fff;color:#222;border-radius:3px;cursor:pointer}button:disabled{opacity:.45}
+.g{background:#229e56;color:#fff;border-color:#229e56}.o{background:#ef8a2b;color:#fff;border-color:#ef8a2b}.b,.on{background:#2f6db5;color:#fff;border-color:#2f6db5}
+.box{max-width:900px;margin:auto;line-height:1.7}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}img{max-width:100%}
+body.x{height:100dvh;display:flex;flex-direction:column;overflow:hidden}.x main{flex:1;min-height:0;padding:0}
+.exam{display:flex;height:100%}.left{flex:1;min-width:0;display:flex;flex-direction:column}.bar{padding:8px 16px;border-bottom:1px solid #cdd5df;justify-content:space-between}
+.tabs{background:#e9eef5}.qb{flex:1;overflow:auto;padding:16px}.opts{gap:40px;margin-top:20px;padding-top:16px;border-top:1px dashed #ccc}.opts input:not(#num){width:20px;height:20px;vertical-align:middle}#num{width:200px;background:#fff;color:#222;-webkit-text-fill-color:#222;border:1px solid #777;border-radius:3px;font-size:18px}:root,input{color-scheme:light!important}
+.tog{width:24px;padding:0;border:0;border-radius:6px;background:#333;color:#fff}aside{width:330px;overflow:auto;background:#e9eef5;padding:10px}.hide aside{display:none}
+.who{display:flex;gap:12px;background:#fff;border:1px solid #ccc;padding:10px}.ph{width:64px;height:76px;border:1px solid #999;display:grid;place-items:center;font-size:12px;color:#777}
+.leg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0;font-size:13px}.leg div{display:flex;gap:8px;align-items:center}.leg div:last-child{grid-column:1/-1}
+.s{width:42px;height:38px;flex:none;display:inline-grid;place-items:center;background:#ddd;border:0;padding:0;font-size:13px;position:relative}
+.na{background:#d9534f;color:#fff;clip-path:polygon(0 0,100% 0,100% 75%,50% 100%,0 75%)}.a{background:#28a745;color:#fff;clip-path:polygon(50% 0,100% 25%,100% 100%,0 100%,0 25%)}
+.m,.am{background:#7b3fb5;color:#fff;border-radius:50%;width:40px;height:40px}.am:after{content:"✓";position:absolute;right:-3px;bottom:-3px;background:#28a745;border-radius:50%;width:17px;height:17px;font-size:11px}
+.cur{filter:brightness(.75)}.pal{background:#fff;padding:10px}.sub{background:#3a73b8;color:#fff;padding:8px 12px;font-weight:bold}
+input{font:inherit;padding:8px}.kp{display:grid;grid-template-columns:repeat(3,56px);gap:6px;margin-top:8px}
+table{border-collapse:collapse}td,th{border:1px solid #ccc;padding:6px 10px}.modal{position:fixed;inset:0;background:#0007;display:grid;place-items:center;padding:12px}.modal>div{background:#fff;padding:24px;max-width:100%;overflow:auto}
+@media(max-width:760px){aside{width:250px}.bar button{padding:7px 9px;font-size:12px}}
+*{touch-action:pan-x pan-y}input,select{font-size:16px}header .row{justify-content:flex-end}
+.sec{margin:18px 0;border:1px solid #cdd5df;border-radius:8px;padding:0 12px 12px}.sec h2{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}.card{border:1px solid #cdd5df;border-radius:6px;padding:8px}.card.done{background:#eaf6ee}
+.card .open{width:100%;text-align:left;font-weight:bold}.card small{display:block}.card select{max-width:100%}
+.opts{gap:12px!important}.opt{border:1px solid #999;border-radius:6px;padding:10px 18px;cursor:pointer;user-select:none}.opt:has(:checked){background:#e3eefb;border-color:#2f6db5}
+.pick{max-height:180px;overflow:auto;border:1px solid #ccc;padding:8px}
+/* dark screens: home, loading, log in, create test */
+html{background:#0a0f1c}body{background:#fff;min-height:100vh}
+body:has(.home){background:radial-gradient(#ffffff14 1px,transparent 1.5px) 0 0/24px 24px,radial-gradient(ellipse at 70% 0,#1b2745,transparent 60%),#0a0f1c;color:#e8edf7;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text",Verdana,sans-serif}
+body:has(.home) header{background:#0a0f1c;border-bottom:1px solid #ffffff17}
+body:has(.home) header button{background:#161d2e;color:#e8edf7;border:1px solid #ffffff1f;border-radius:10px}
+.av{display:none}body:has(.home) .av{display:inline-grid;place-items:center;width:24px;height:24px;margin-right:6px;border-radius:50%;background:#3b6cf6;font-size:12px;font-weight:bold}
+body:has(.home) .me{display:inline-block;padding:7px 12px;border:1px solid #ffffff1f;border-radius:10px;background:#161d2e}
+.home{max-width:1100px;line-height:1.5}.home [hidden]{display:none!important}
+.hero{display:flex;flex-wrap:wrap;gap:24px;align-items:center;background:#151c2c;border:1px solid #ffffff1c;border-radius:16px;padding:24px;margin-bottom:24px}
+.hero>.p{flex:1 1 320px}.hero h1{margin:0 0 6px;font-size:28px}.hero small{display:flex;justify-content:space-between;color:#93a0b8}
+.hero progress{width:100%;height:8px;-webkit-appearance:none;appearance:none;border:0;border-radius:9px;overflow:hidden;background:#2b3548}.hero progress::-webkit-progress-bar{background:#2b3548}.hero progress::-webkit-progress-value{background:#3b6cf6}.hero progress::-moz-progress-bar{background:#3b6cf6}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(90px,150px));gap:14px;flex:1 1 300px;justify-content:end}
+.stats div{background:#222b3e;border-radius:10px;padding:12px 14px;color:#93a0b8;font-size:13px}.stats b{display:block;color:#fff;font-size:22px}
+.home button,.home select,.home .file,.home input::file-selector-button{background:#161d2e;color:#e8edf7;border:1px solid #ffffff1f;border-radius:10px}
+.home .file{display:inline-block;padding:9px 14px;cursor:pointer}.home .file input{display:none}.home input::file-selector-button{font:inherit;padding:6px 12px;margin-right:8px}
+.home select{padding:9px 12px}.home option{background:#161d2e}
+.home input:not([type=checkbox]):not([type=file]){background:#161d2e;color:#fff;border:1px solid #ffffff1f;border-radius:10px}
+.home .pick{border-color:#ffffff1f;border-radius:10px;background:#151c2c}
+.bar2{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between}
+.tabs2{display:flex;flex-wrap:wrap;gap:4px;padding:4px;background:#161d2e;border-radius:12px}
+.home .tabs2 button{background:none;border:0;color:#93a0b8;padding:6px 12px}.home .tabs2 button.on{background:#2b3548;color:#fff}
+.home #mk,.home .g,.home .b{background:#3b6cf6;border-color:#3b6cf6;color:#fff}.home .on{background:#2b3548}
+#q{width:100%;margin-top:14px;padding:11px 14px}
+.home .sec{border:0;padding:0;margin:0}
+.test{border:1px solid #ffffff1c;border-radius:14px;background:#111828;padding:10px 12px 4px;margin-bottom:14px}
+.test h3{margin:2px 4px 8px;font-size:16px;letter-spacing:1px;text-transform:uppercase}
+.home .sec h2{display:flex;justify-content:space-between;align-items:center;font-size:19px;margin:24px 0 10px}.home .sec h2 small{font-size:13px;font-weight:normal;color:#93a0b8}
+.home .card{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#171f30;border:1px solid #ffffff17;border-radius:12px;padding:8px 14px;margin-bottom:8px}
+.home .tk{-webkit-appearance:none;appearance:none;width:22px;height:22px;flex:none;margin:0;padding:0;border:2px solid #5b6780;border-radius:50%;cursor:pointer}
+.home .tk:checked{background:#2f9e63;border-color:#2f9e63;box-shadow:inset 0 0 0 4px #171f30}
+.home .card .open{flex:1;min-width:120px;width:auto;text-align:left;background:none;border:0;padding:4px 0;margin:0}
+.home .card small{display:block;font-size:13px;font-weight:normal;color:#93a0b8}
+.pill{font-size:12px;padding:3px 10px;border-radius:99px;background:#252e42;color:#a7b2c8}.pill.d{background:#123326;color:#6fdc9f}.pill.w{background:#33290f;color:#f0c35a}
+.home .card .row{width:100%}
+/* slow dark to light fade when a test opens */
+.veil{position:fixed;inset:0;z-index:99;background:#0a0f1c;animation:veil 2.5s ease-in-out forwards}
+@keyframes veil{to{opacity:0;visibility:hidden}}
+</style></head><body><header><b id="title">JEE practice CBT</b><span class="row"><b id="clock"></b><span id="user"></span><button id="fs">Full screen</button></span></header><main id="app"><div class="box home"><p>Loading…</p></div></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/contrib/auto-render.min.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const $=s=>document.querySelector(s),app=$('#app');let P,S,tick,zoom=1,U,F,ID,LIST=[],edit=0;
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('cbt:'+k))??d}catch(e){return d}};
+firebase.initializeApp({apiKey:"AIzaSyD8CUvwLleE4VWSR-OssyMVj81JJcvZcXQ",authDomain:"jee-cbt-8f13c.firebaseapp.com",projectId:"jee-cbt-8f13c",storageBucket:"jee-cbt-8f13c.firebasestorage.app",messagingSenderId:"722945957521",appId:"1:722945957521:web:911be49c360b4145bc6930"});
+const auth=firebase.auth(),db=firebase.firestore();
+let NAME;
+const cloud=()=>db.collection('users').doc(U).collection('kv');
+const push=(k,v,t)=>{if(v.length<900000)cloud().doc(encodeURIComponent(k)).set({v,t}).catch(()=>$('#title').textContent='Not synced: check Firestore rules')};
+const put=(k,v)=>{const s=JSON.stringify(v),t=Date.now();try{localStorage.setItem('cbt:'+k,s);localStorage.setItem('cbt:t:'+k,t)}catch(e){alert('Could not save: browser storage is full or blocked.')}push(k.slice(U.length+1),s,t)};
+async function sync(){
+ const seen={},time=k=>+localStorage.getItem('cbt:t:'+mine(k))||0;
+ const snap=await cloud().get();
+ snap.forEach(d=>{const k=decodeURIComponent(d.id),{v,t}=d.data();seen[k]=t;if(t>time(k)){localStorage.setItem('cbt:'+mine(k),v);localStorage.setItem('cbt:t:'+mine(k),t)}});
+ Object.keys(localStorage).filter(k=>k.startsWith('cbt:'+U+':')).forEach(x=>{const k=x.slice(5+U.length);if(time(k)>(seen[k]||0))push(k,localStorage.getItem(x),time(k))});
+}
+const mine=k=>U+':'+k,savePrefs=()=>put(mine('prefs'),F),save=()=>put(mine('s:'+ID),S);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt(0)};`);
+function login(){
+ U=null;clearInterval(tick);document.body.className='';$('#user').innerHTML='';$('#clock').textContent='';$('#title').textContent='JEE practice CBT';
+ app.innerHTML='<form class="box home"><h2>Log in</h2><p><input id="un" type="email" placeholder="Email" autocomplete="username" required></p><p><input id="pw" type="password" placeholder="Password" autocomplete="current-password" required></p><button class="b">Log in</button></form>';
+ $('form').onsubmit=e=>{e.preventDefault();auth.signInWithEmailAndPassword($('#un').value.trim(),$('#pw').value).catch(x=>alert('Could not log in. '+x.message))};
+}
+async function enter(user){
+ U=user.uid;NAME=user.email.split('@')[0];app.innerHTML='<div class="box home"><p>Loading your progress…</p></div>';
+ try{await sync()}catch(e){alert('Could not reach your online data. Using what is saved on this device.\n\nError: '+(e.code||e.name)+'\n'+e.message)}
+ F={sec:{},ord:[],tick:{},custom:[],sort:'mine',secs:[],...get(mine('prefs'),{})};
+ try{LIST=await(await fetch('papers/index.json')).json()}catch(e){alert('Could not load the paper list.')}
+ $('#user').innerHTML=`<span class="me"><span class="av">${esc(NAME[0].toUpperCase())}</span>${esc(NAME)}</span> <button id="out">Log out</button>`;$('#out').onclick=()=>auth.signOut();
+ if(F.active&&get(mine('s:'+F.active)))return open(F.active);
+ home();
+}
+const load=async f=>(await fetch('papers/'+f)).json();
+const all=()=>[...LIST.map(p=>({...p,id:p.file})),...F.custom.map(c=>({...c,group:'My tests',count:c.refs.length}))];
+async function getPaper(id){
+ if(id.startsWith('file:'))return get(mine('upload'));
+ const c=F.custom.find(x=>x.id==id);if(!c)return load(id);
+ const src={};for(const[f]of c.refs)src[f]||=await load(f);
+ return{title:c.title,exam:'advanced',limit:{num:0},minutes:c.minutes,questions:c.refs.map(([f,n],i)=>{const q=src[f].questions.find(q=>q.n==n);return{...q,n:i+1,marks:q.marks||SCHEME[isMain(src[f])?'main':'advanced'][q.type]}})};
+}
+async function open(id,review){
+ let paper;try{paper=await getPaper(id)}catch(e){}
+ if(!paper){F.active=null;savePrefs();alert('Could not open that paper.');return home()}
+ P=paper;if(label(id))P.title=label(id);ID=id;S=get(mine('s:'+id));
+ if(!review&&$('.home'))fade();
+ if(review&&S?.done)return finish();
+ if(S&&!S.done){F.active=id;savePrefs();return run()}
+ instructions(0);
+}
+function fade(){const v=document.createElement('div');v.className='veil';v.onanimationend=()=>v.remove();document.body.append(v)}
+// P2-1JA.json means Test 2, JEE Advanced, Paper 1
+const num=id=>{const m=/^P(\d+)-(\d*)J([AM])\.json$/.exec(id);return m&&{test:+m[1],paper:+m[2]||0,type:m[3]=='A'?'JEE Advanced':'JEE Main'}};
+const label=id=>{const n=num(id);return n&&`Test ${n.test} · ${n.type}${n.paper?' Paper '+n.paper:''}`};
+const secOf=p=>F.sec[p.id]||(num(p.id)?'Tests':p.group),catOf=p=>F.sec[p.id]||p.group;
+let tab='All',query='';
+const TABS={All:/./,'JEE Advanced':/^JEE Advanced/,'JEE Main':/^JEE Main/,Phases:/^Phase/,TAPS:/TAPS|TOPS/,'My tests':/^My tests/};
+function home(){
+ document.body.className='';$('#title').textContent='JEE practice CBT';$('#clock').textContent='';
+ const items=all(),pos=p=>{const i=F.ord.indexOf(p.id);return i<0?1e6:i},name=(a,b)=>a.title.localeCompare(b.title,undefined,{numeric:true});
+ items.sort((a,b)=>F.sort=='name'?name(a,b):F.sort=='todo'?!!F.tick[a.id]-!!F.tick[b.id]||name(a,b):pos(a)-pos(b)||name(a,b));
+ const base=['Tests',...[...new Set(LIST.map(p=>p.group))].filter(g=>!g.startsWith('JEE')).sort(),'JEE Main','My tests',...Object.values(F.sec)];
+ const secs=[...new Set([...(F.secs.includes('Tests')?[]:['Tests']),...F.secs,...base])].filter(s=>items.some(p=>secOf(p)==s));
+ const st=items.map(p=>get(mine('s:'+p.id))),isDone=(p,i)=>F.tick[p.id]||st[i]?.done;
+ const done=items.filter(isDone).length,going=st.filter(x=>x&&!x.done).length,sum=k=>st.reduce((t,x)=>t+(x?.done&&x[k]||0),0),acc=sum('tried')?Math.round(100*sum('right')/sum('tried'))+'%':'—';
+ const card=(p,name=p.title)=>{const s=get(mine('s:'+p.id)),run=s&&!s.done,fin=!run&&(s?.done||F.tick[p.id]);return`<div class="card" data-id="${esc(p.id)}" data-t="${esc([p.title,label(p.id),name].join(' ').toLowerCase())}" data-c="${esc(catOf(p))}"><input type="checkbox" class="tk" aria-label="Done" ${F.tick[p.id]?'checked':''}><button class="open">${esc(name)}<small>${p.count} questions${s?.score!=null?' • Last score: '+s.score:''}</small></button><span class="pill ${run?'w':fin?'d':''}">${run?'In progress':fin?'Completed':'Not started'}</span>${s?.done?'<button class="rv">Result</button>':`<button class="go">${run?'Resume':'Start Test'}</button>`}${edit?`<div class="row">${num(p.id)?'':'<button class="up" aria-label="Move earlier">↑</button><button class="dn" aria-label="Move later">↓</button>'}<select class="mv">${[...secs,'New section…'].map(x=>`<option ${x==secOf(p)?'selected':''}>${esc(x)}</option>`).join('')}</select>${p.refs?'<button class="del">Delete</button>':''}</div>`:''}</div>`};
+ const block=l=>{const tests={},rest=[];l.forEach(p=>{const n=num(p.id);n?(tests[n.test]||=[]).push({p,...n}):rest.push(p)});
+  const keys=Object.keys(tests).map(Number).sort((a,b)=>(F.sort=='todo'?tests[a].every(x=>F.tick[x.p.id])-tests[b].every(x=>F.tick[x.p.id]):0)||a-b);
+  return keys.map(k=>{const g=tests[k].sort((a,b)=>a.type.localeCompare(b.type)||a.paper-b.paper),mixed=new Set(g.map(x=>x.type)).size>1;return`<div class="test"><h3>Test ${k}</h3>${g.map(x=>card(x.p,x.paper?(mixed?x.type+' · ':'')+'Paper '+x.paper:x.type)).join('')}</div>`}).join('')+rest.map(p=>card(p)).join('')};
+ const tabs=Object.keys(TABS).filter(t=>items.some(p=>TABS[t].test(catOf(p))));if(!tabs.includes(tab))tab='All';
+ app.innerHTML=`<div class="box home"><div class="hero"><div class="p"><h1>Hi ${esc(NAME)} 👋</h1><div>${done} of ${items.length} papers done</div><progress max="${items.length||1}" value="${done}"></progress><small><span>${Math.round(100*done/(items.length||1))}% complete</span><span>${done}/${items.length}</span></small></div><div class="stats"><div>In Progress<b>${going}</b></div><div>Completed<b>${done}</b></div><div>Accuracy<b>${acc}</b></div></div></div>
+ <div class="bar2"><div class="tabs2">${tabs.map(t=>`<button data-tab="${t}" class="${t==tab?'on':''}">${t}${t=='All'?` (${items.length})`:''}</button>`).join('')}</div><div class="row"><button id="mk">＋ Create Test</button><button id="ed" class="${edit?'on':''}">${edit?'Finish customising':'⚙ Customise'}</button><label class="file">Open Paper File<input type="file" id="f" accept=".json"></label><select id="sort" aria-label="Sort">${[['mine','My order'],['name','By name'],['todo','Not done first']].map(([v,t])=>`<option value="${v}" ${F.sort==v?'selected':''}>${t}</option>`).join('')}</select></div></div>
+ <input id="q" type="search" placeholder="Search tests" aria-label="Search tests" value="${esc(query)}">
+ ${secs.map((s,i)=>{const l=items.filter(p=>secOf(p)==s);return`<section class="sec" data-s="${esc(s)}"><h2>${esc(s)} <span>${edit&&i?`<button data-su="${i}">Move section up</button> `:''}<small>${l.length} paper${l.length>1?'s':''}</small></span></h2>${block(l)}</section>`}).join('')}<p id="none" hidden>No tests match.</p></div>`;
+ const filter=()=>{let any=0;app.querySelectorAll('.sec').forEach(sec=>{let n=0;sec.querySelectorAll('.card').forEach(c=>{c.hidden=!c.dataset.t.includes(query.trim().toLowerCase())||!TABS[tab].test(c.dataset.c);n+=!c.hidden});sec.querySelectorAll('.test').forEach(t=>t.hidden=![...t.querySelectorAll('.card')].some(c=>!c.hidden));sec.hidden=!n;any+=!sec.hidden});$('#none').hidden=!!any};
+ filter();
+ const redo=()=>{savePrefs();home()},on=(s,f,ev='onclick')=>app.querySelectorAll(s).forEach(b=>b[ev]=()=>f(b,b.closest('.card')?.dataset.id));
+ const move=(id,d)=>{const l=items.map(p=>p.id),g=items.filter(p=>secOf(p)==secOf(items.find(x=>x.id==id))).map(p=>p.id),o=g[g.indexOf(id)+d];if(!o)return;const a=l.indexOf(id),b=l.indexOf(o);[l[a],l[b]]=[l[b],l[a]];F.ord=l;F.sort='mine';redo()};
+ on('.open',(b,id)=>open(id));on('.go',(b,id)=>open(id));
+ on('[data-tab]',b=>{tab=b.dataset.tab;app.querySelectorAll('[data-tab]').forEach(x=>x.className=x==b?'on':'');filter()});
+ on('#q',b=>{query=b.value;filter()},'oninput');on('.rv',(b,id)=>open(id,1));on('.up',(b,id)=>move(id,-1));on('.dn',(b,id)=>move(id,1));
+ on('.tk',(b,id)=>{F.tick[id]=b.checked;redo()},'onchange');
+ on('.mv',(b,id)=>{let v=b.value;if(v=='New section…')v=prompt('Section name')?.trim();if(v)F.sec[id]=v;redo()},'onchange');
+ on('.del',(b,id)=>{if(confirm('Delete this test?')){F.custom=F.custom.filter(c=>c.id!=id);redo()}});
+ on('[data-su]',b=>{const i=+b.dataset.su;[secs[i-1],secs[i]]=[secs[i],secs[i-1]];F.secs=secs;redo()});
+ on('#sort',b=>{F.sort=b.value;redo()},'onchange');on('#ed',()=>{edit^=1;home()});on('#mk',create);
+ on('#f',async b=>{try{const p=JSON.parse(await b.files[0].text()),id='file:'+p.title;if(!p.questions?.length)throw 0;put(mine('upload'),p);await open(id)}catch(e){alert('That is not a valid paper file.')}},'onchange');
+}
+function create(){
+ app.innerHTML=`<form class="box home"><h2>Create a test</h2><p><input id="cn" placeholder="Test name" required></p><p><label>Minutes <input id="cm" type="number" min="1" value="60" required></label></p><p><label>Questions per subject <input id="cq" type="number" min="1" value="10" required></label></p><p>Pick questions at random from:</p><div class="pick">${LIST.map(p=>`<div><label><input type="checkbox" value="${p.file}"> ${label(p.file)||p.title}</label></div>`).join('')}</div><p class="row"><button class="g">Create test</button><button type="button" id="back">Cancel</button></p></form>`;
+ $('#back').onclick=home;
+ $('form').onsubmit=async e=>{e.preventDefault();const files=[...app.querySelectorAll('.pick :checked')].map(x=>x.value);if(!files.length)return alert('Pick at least one paper.');
+  const pool={};for(const f of files)for(const q of(await load(f)).questions)(pool[q.subject]||=[]).push([f,q.n,q.type]);
+  const refs=Object.values(pool).flatMap(l=>l.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).slice(0,+$('#cq').value).map(x=>x[1]).sort((a,b)=>['single','multi','num'].indexOf(a[2])-['single','multi','num'].indexOf(b[2]))).map(([f,n])=>[f,n]);
+  F.custom.push({id:'c'+Date.now(),title:$('#cn').value,minutes:+$('#cm').value,refs});savePrefs();home()};
+}
+const sg=v=>v>0?'+'+v:String(v);
+const scheme=()=>{const g={};P.questions.forEach(q=>{const[c,w]=marks(q);g[{single:'Single correct',multi:'Multiple correct',num:'Numerical'}[q.type]+': '+sg(c)+' if correct, '+sg(w)+' if wrong'+(q.type=='multi'?' (+1 for each correct option chosen if none is wrong)':'')]=1});const n=limit();return Object.keys(g).join('. ')+'. Unanswered: 0.'+(n&&P.questions.some((q,i)=>over(q.subject,n))?` Numerical: only the first ${n} you answer in each subject are evaluated.`:'')};
+const key=(c,t)=>`<p class="row"><span class="s ${c}"></span> ${t}</p>`;
+function instructions(step){
+ $('#title').textContent=P.title;
+ const pages=[`<h3>General Instructions</h3><p>The countdown timer at the top right shows the time left. The test ends by itself when it reaches zero.</p>${key('','Not visited')}${key('na','Not answered')}${key('a','Answered')}${key('m','Marked for review, not answered')}${key('am','Answered and marked for review (will be evaluated)')}<p>Press <b>Save &amp; Next</b> to save an answer. Moving with the palette, Back or Next does <b>not</b> save it.</p>`,
+ `<h3>Paper-specific Instructions</h3><ol><li>Duration: <b>${P.minutes} minutes</b>.</li><li>Questions: ${P.questions.length}.</li><li>${scheme()}</li></ol>`,
+ `<h3>Declaration</h3><label><input type="checkbox" id="ok"> I have read and understood the instructions. The timer starts when I press the button below.</label>`];
+ app.innerHTML=`<div class="box">${pages[step]}<div class="row"><button id="hm">Back to papers</button>${step?'<button id="pv">&lt;&lt; Previous</button>':''}<button class="${step<2?'b':'g'}" id="nx" ${step<2?'':'disabled'}>${step<2?'Next &gt;&gt;':'I am ready to begin'}</button></div></div>`;
+ $('#hm').onclick=home;
+ if(step)$('#pv').onclick=()=>instructions(step-1);
+ if(step==2)$('#ok').onchange=e=>$('#nx').disabled=!e.target.checked;
+ $('#nx').onclick=()=>{if(step<2)return instructions(step+1);const old=get(mine('s:'+ID));if(old)delete old.prev;S={prev:old?.done?old:undefined,who:NAME,i:0,ans:{},mark:{},draft:{},seen:{},end:Date.now()+P.minutes*60000};save();F.active=ID;savePrefs();run()};
+}
+function run(){
+ clearInterval(tick);if(S.left!=null){S.end=Date.now()+S.left;delete S.left;save()}
+ if(Date.now()>=S.end)return finish();
+ document.body.className='x';$('#title').textContent=P.title;tick=setInterval(clock,1000);clock();show(S.i);
+}
+function clock(){
+ const t=Math.max(0,Math.round((S.end-Date.now())/1000));
+ $('#clock').textContent='Time Left : '+[t/3600,t/60%60,t%60].map(v=>String(v|0).padStart(2,'0')).join(':');
+ if(!t)finish();
+}
+const body=q=>q.html||`<img src="${q.img}" alt="Question ${q.n}">`;
+const typeset=()=>window.renderMathInElement&&renderMathInElement(app,{delimiters:[{left:'$',right:'$',display:false}],throwOnError:false});
+const state=q=>{const a=S.ans[q.n],m=S.mark[q.n];return m?(a?'am':'m'):a?'a':S.seen[q.n]?'na':''};
+const count=(list,c)=>list.filter(q=>state(q)==c).length;
+// Marks: a question's own [correct, wrong] wins; otherwise the default for its exam.
+const SCHEME={main:{single:[4,-1],multi:[4,-2],num:[4,-1]},advanced:{single:[3,-1],multi:[4,-2],num:[4,0]}};
+const isMain=p=>/main/i.test(p?.exam||'');
+const marks=q=>q.marks||SCHEME[isMain(P)?'main':'advanced'][q.type];
+// JEE Main optional numericals: only the first N answered per subject count.
+const limit=()=>P.limit?.num??(isMain(P)?5:0);
+const over=(s,n)=>P.questions.filter(q=>q.type=='num'&&q.subject==s).length>n;
+function counted(){
+ const n=limit(),out=new Set(P.questions),seq=q=>S.at?.[q.n]??1e6+q.n;
+ if(n)for(const s of new Set(P.questions.map(q=>q.subject)))P.questions.filter(q=>q.type=='num'&&q.subject==s&&S.ans[q.n]).sort((a,b)=>seq(a)-seq(b)).slice(n).forEach(q=>out.delete(q));
+ return out;
+}
+function show(i){
+ S.i=i;const q=P.questions[i];S.seen[q.n]=1;S.draft||={};let pick=S.draft[q.n]??S.ans[q.n]??'';save();
+ const hide=$('.exam')?.classList.contains('hide')??innerWidth<760;
+ const subs=[...new Set(P.questions.map(x=>x.subject))],here=P.questions.filter(x=>x.subject==q.subject);
+ const input=q.type=='num'?`<div><input id="num" readonly value="${esc(pick)}"><div class="kp">${['7','8','9','4','5','6','1','2','3','0','.','-','⌫'].map(k=>`<button data-k="${k}">${k}</button>`).join('')}</div></div>`:[...'ABCD'].map(o=>`<label class="opt"><input type="${q.type=='single'?'radio':'checkbox'}" name="o" value="${o}" ${pick.split(',').includes(o)?'checked':''}> (${o})</label>`).join('');
+ const leg=[['a','Answered'],['na','Not Answered'],['','Not Visited'],['m','Marked for Review'],['am','Answered & Marked for Review (will be considered for evaluation)']];
+ app.innerHTML=`<div class="exam ${hide?'hide':''}"><section class="left">
+ <div class="row bar tabs"><div class="row">Sections ${subs.map(s=>`<button data-s="${s}" class="${s==q.subject?'on':''}">${s}</button>`).join('')}</div><button id="quit">EXIT TEST</button></div>
+ <div class="row bar"><span>Section ${[...new Set(here.map(x=>x.type))].indexOf(q.type)+1} · Question No. <b>${q.n}</b> (${{single:'one correct option',multi:'one or more correct',num:'numerical value'}[q.type]})</span><span class="row">Marks: +${marks(q)[0]} / ${marks(q)[1]} <button data-z="-.1">A−</button><button data-z="0">A</button><button data-z=".1">A+</button></span></div>
+ <div class="qb"><div id="qz" style="zoom:${zoom}">${body(q)}</div><div class="row opts">${input}</div></div>
+ <div class="row bar"><div class="row"><button class="g" id="sv">SAVE &amp; NEXT</button><button id="cl">CLEAR</button><button class="o" id="sm">SAVE &amp; MARK FOR REVIEW</button><button class="b" id="mk">MARK FOR REVIEW &amp; NEXT</button></div></div>
+ <div class="row bar"><div class="row"><button id="bk" ${i?'':'disabled'}>&lt;&lt; BACK</button><button id="fw" ${i<P.questions.length-1?'':'disabled'}>NEXT &gt;&gt;</button></div><button class="g" id="end">SUBMIT</button></div></section>
+ <button class="tog" id="tg" aria-label="Show or hide question palette">${hide?'<':'>'}</button>
+ <aside><div class="leg">${leg.map(([c,t])=>`<div><span class="s ${c}">${count(P.questions,c)}</span>${t}</div>`).join('')}</div>
+ <div class="sub">${q.subject}</div><div class="row pal">Choose a Question<div class="row">${here.map(x=>`<button data-j="${P.questions.indexOf(x)}" class="s ${state(x)} ${x==q?'cur':''}">${String(x.n).padStart(2,'0')}</button>`).join('')}</div></div></aside></div>`;
+ typeset();
+ const on=(s,f)=>app.querySelectorAll(s).forEach(b=>b.onclick=()=>f(b));
+ const val=()=>q.type=='num'?$('#num').value:[...app.querySelectorAll('[name=o]:checked')].map(x=>x.value).join(',');
+ const keepDraft=()=>{S.draft[q.n]=val();save()};on('[name=o]',()=>{});app.querySelectorAll('[name=o]').forEach(x=>x.onchange=keepDraft);
+ const next=()=>show((i+1)%P.questions.length);
+ const keep=mark=>{const v=val();S.at||={};if(v){S.ans[q.n]=v;S.at[q.n]||=S.seq=(S.seq||0)+1}else{delete S.at[q.n];delete S.ans[q.n]}if(v&&!counted().has(q))alert(`You have already answered ${limit()} numerical questions in ${q.subject}. This one will not be counted unless you clear an earlier one.`);S.mark[q.n]=mark;delete S.draft[q.n];next()};
+ on('#sv',()=>keep(0));on('#sm',()=>val()?keep(1):alert('Choose an answer first.'));
+ on('#mk',()=>{S.mark[q.n]=1;next()});
+ on('#cl',()=>{delete S.ans[q.n];delete S.at?.[q.n];delete S.mark[q.n];delete S.draft[q.n];show(i)});
+ on('#bk',()=>show(i-1));on('#fw',()=>show(i+1));on('#tg',b=>b.textContent=$('.exam').classList.toggle('hide')?'<':'>');
+ on('[data-j]',b=>show(+b.dataset.j));on('[data-s]',b=>show(P.questions.findIndex(x=>x.subject==b.dataset.s)));
+ on('[data-z]',b=>{zoom=+b.dataset.z?Math.min(1.6,Math.max(.7,zoom+ +b.dataset.z)):1;$('#qz').style.zoom=zoom});
+ on('[data-k]',b=>{const n=$('#num'),k=b.dataset.k;n.value=k=='⌫'?n.value.slice(0,-1):n.value+k;keepDraft()});
+ on('#quit',()=>{
+  app.insertAdjacentHTML('beforeend',`<div class="modal"><div><h2>Leave this test?</h2><p><b>Save and exit</b> keeps your answers and pauses the timer.<br><b>Cancel test</b> deletes this attempt. It is not scored.</p><div class="row"><button id="stay">Continue test</button><button class="b" id="pause">Save and exit</button><button class="o" id="drop">Cancel test</button></div></div></div>`);
+  $('#stay').onclick=()=>$('.modal').remove();
+  $('#pause').onclick=()=>{S.left=Math.max(0,S.end-Date.now());save();leave()};
+  $('#drop').onclick=()=>{if(!confirm('Delete this attempt? This cannot be undone.'))return;put(mine('s:'+ID),S.prev||null);leave()};
+ });
+ on('#end',()=>{
+  const cols=[['a','Answered'],['na','Not Answered'],['m','Marked'],['am','Answered & Marked'],['','Not Visited']];
+  app.insertAdjacentHTML('beforeend',`<div class="modal"><div><h2>Submit the test?</h2><table><tr><th>Section</th><th>Total</th>${cols.map(c=>`<th>${c[1]}</th>`).join('')}</tr>${subs.map(s=>{const l=P.questions.filter(x=>x.subject==s);return`<tr><td>${s}</td><td>${l.length}</td>${cols.map(c=>`<td>${count(l,c[0])}</td>`).join('')}</tr>`}).join('')}</table><p>Unsaved selections will not be counted.</p><button id="no">No, go back</button> <button class="g" id="yes">Yes, submit</button></div></div>`);
+  $('#no').onclick=()=>$('.modal').remove();$('#yes').onclick=finish;
+ });
+}
+function leave(){clearInterval(tick);F.active=null;savePrefs();home()}
+function score(q){
+ const a=S.ans[q.n];if(!a||!q.answer||!counted().has(q))return 0;
+ const[c,w]=marks(q);
+ if(q.type=='num'){const[lo,hi=lo]=q.answer.split('~').map(Number);return Number(a)>=lo&&Number(a)<=hi?c:w}
+ if(q.type=='single')return a==q.answer?c:w;
+ const k=q.answer.split(','),s=a.split(',');return s.every(x=>k.includes(x))?(s.length==k.length?c:s.length):w;
+}
+function finish(){
+ clearInterval(tick);document.body.className='';S.done=1;delete S.prev;S.score=P.questions.reduce((t,q)=>t+score(q),0);const use=counted();S.tried=P.questions.filter(q=>S.ans[q.n]&&q.answer&&use.has(q)).length;S.right=P.questions.filter(q=>score(q)==marks(q)[0]).length;save();F.active=null;F.tick[ID]=true;savePrefs();$('#clock').textContent='';
+ const sum={},taken={},n=limit();
+ P.questions.forEach(q=>{const r=sum[q.subject]||=[0,0];r[0]+=score(q);if(!(n&&q.type=='num'&&(taken[q.subject]=(taken[q.subject]||0)+1)>n))r[1]+=marks(q)[0]});
+ app.innerHTML=`<h2>Result</h2><table><tr><th>Subject</th><th>Marks</th><th>Out of</th></tr>${Object.entries(sum).map(([k,v])=>`<tr><td>${k}</td><td>${v[0]}</td><td>${v[1]}</td></tr>`).join('')}</table>
+ <div class="row"><button id="csv">Download result</button><button id="home">All papers</button></div>`+P.questions.map(q=>`<p><b>Q${q.n}</b>: yours ${S.ans[q.n]||'none'}, correct ${q.answer||'not in key'}, marks ${score(q)}${use.has(q)?'':' (not counted: over the limit)'}</p><div class="qb">${body(q)}</div>`).join('');typeset();
+ $('#home').onclick=home;
+ $('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['name,paper,question,subject,yours,correct,marks\n'+P.questions.map(q=>[S.who,P.title,q.n,q.subject,S.ans[q.n]||'',q.answer,score(q)].map(v=>`"${String(v).replace(/"/g,'""')}"`).join()).join('\n')]));a.download=P.title+'-result.csv';a.click()};
+}
+const fs=$('#fs'),el=document.documentElement;
+fs.hidden=!(el.requestFullscreen||el.webkitRequestFullscreen);
+fs.onclick=()=>document.fullscreenElement||document.webkitFullscreenElement?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(el.requestFullscreen||el.webkitRequestFullscreen).call(el);
+['gesturestart','dblclick'].forEach(e=>document.addEventListener(e,x=>x.preventDefault(),{passive:false}));
+auth.onAuthStateChanged(u=>u?enter(u):login());
+</script></body></html>
