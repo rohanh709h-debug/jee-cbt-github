@@ -1,0 +1,174 @@
+name: Build iOS app
+on: workflow_dispatch
+jobs:
+  ipa:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build unsigned IPA
+        run: |
+          APP=Payload/JEECBT.app
+          mkdir -p $APP/www
+          cp -R index.html papers $APP/www/
+          cat > main.swift <<'SWIFT'
+          import UIKit
+          import WebKit
+
+          @main
+          class AppDelegate: UIResponder, UIApplicationDelegate {
+              var window: UIWindow?
+              func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                  window = UIWindow(frame: UIScreen.main.bounds)
+                  window?.rootViewController = WebController()
+                  window?.makeKeyAndVisible()
+                  return true
+              }
+          }
+
+          class Bundled: NSObject, WKURLSchemeHandler {
+              func webView(_ webView: WKWebView, start task: WKURLSchemeTask) {
+                  guard let url = task.request.url, let root = Bundle.main.resourceURL?.appendingPathComponent("www") else { return }
+                  let path = url.path.count > 1 ? String(url.path.dropFirst()) : "index.html"
+                  let data = try? Data(contentsOf: root.appendingPathComponent(path))
+                  let types = ["html": "text/html; charset=utf-8", "json": "application/json"]
+                  let response = HTTPURLResponse(url: url, statusCode: data == nil ? 404 : 200, httpVersion: "HTTP/1.1", headerFields: ["Content-Type": types[url.pathExtension] ?? "application/octet-stream"])!
+                  task.didReceive(response)
+                  task.didReceive(data ?? Data())
+                  task.didFinish()
+              }
+
+              func webView(_ webView: WKWebView, stop task: WKURLSchemeTask) {}
+          }
+
+          class WebController: UIViewController, WKUIDelegate, WKNavigationDelegate, WKDownloadDelegate {
+              let site = URL(string: "app://localhost/index.html")!
+              var web: WKWebView!
+              var saved: URL?
+
+              override var preferredStatusBarStyle: UIStatusBarStyle { .lightContent }
+
+              override func viewDidLoad() {
+                  super.viewDidLoad()
+                  view.backgroundColor = .black
+                  let config = WKWebViewConfiguration()
+                  config.setURLSchemeHandler(Bundled(), forURLScheme: "app")
+                  web = WKWebView(frame: .zero, configuration: config)
+                  web.isOpaque = false
+                  web.backgroundColor = .black
+                  web.uiDelegate = self
+                  web.navigationDelegate = self
+                  web.translatesAutoresizingMaskIntoConstraints = false
+                  view.addSubview(web)
+                  let safe = view.safeAreaLayoutGuide
+                  NSLayoutConstraint.activate([
+                      web.topAnchor.constraint(equalTo: safe.topAnchor),
+                      web.bottomAnchor.constraint(equalTo: view.bottomAnchor),
+                      web.leadingAnchor.constraint(equalTo: safe.leadingAnchor),
+                      web.trailingAnchor.constraint(equalTo: safe.trailingAnchor)
+                  ])
+                  web.load(URLRequest(url: site))
+              }
+
+              func show(_ message: String, _ actions: [UIAlertAction], field: String? = nil) -> UIAlertController {
+                  let alert = UIAlertController(title: nil, message: message, preferredStyle: .alert)
+                  if let text = field { alert.addTextField { $0.text = text } }
+                  actions.forEach { alert.addAction($0) }
+                  present(alert, animated: true)
+                  return alert
+              }
+
+              func webView(_ webView: WKWebView, runJavaScriptAlertPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping () -> Void) {
+                  _ = show(message, [UIAlertAction(title: "OK", style: .default) { _ in completionHandler() }])
+              }
+
+              func webView(_ webView: WKWebView, runJavaScriptConfirmPanelWithMessage message: String, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (Bool) -> Void) {
+                  _ = show(message, [
+                      UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(false) },
+                      UIAlertAction(title: "OK", style: .default) { _ in completionHandler(true) }
+                  ])
+              }
+
+              func webView(_ webView: WKWebView, runJavaScriptTextInputPanelWithPrompt prompt: String, defaultText: String?, initiatedByFrame frame: WKFrameInfo, completionHandler: @escaping (String?) -> Void) {
+                  var alert: UIAlertController?
+                  alert = show(prompt, [
+                      UIAlertAction(title: "Cancel", style: .cancel) { _ in completionHandler(nil) },
+                      UIAlertAction(title: "OK", style: .default) { _ in completionHandler(alert?.textFields?.first?.text) }
+                  ], field: defaultText ?? "")
+              }
+
+              func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) {
+                  _ = show("Could not open the app.", [UIAlertAction(title: "Retry", style: .default) { _ in webView.load(URLRequest(url: self.site)) }])
+              }
+
+              func webView(_ webView: WKWebView, decidePolicyFor action: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
+                  decisionHandler(action.shouldPerformDownload ? .download : .allow)
+              }
+
+              func webView(_ webView: WKWebView, navigationAction: WKNavigationAction, didBecome download: WKDownload) {
+                  download.delegate = self
+              }
+
+              func download(_ download: WKDownload, decideDestinationUsing response: URLResponse, suggestedFilename: String, completionHandler: @escaping (URL?) -> Void) {
+                  let url = FileManager.default.temporaryDirectory.appendingPathComponent(suggestedFilename)
+                  try? FileManager.default.removeItem(at: url)
+                  saved = url
+                  completionHandler(url)
+              }
+
+              func downloadDidFinish(_ download: WKDownload) {
+                  guard let url = saved else { return }
+                  let sheet = UIActivityViewController(activityItems: [url], applicationActivities: nil)
+                  sheet.popoverPresentationController?.sourceView = view
+                  sheet.popoverPresentationController?.sourceRect = CGRect(x: view.bounds.midX, y: view.bounds.midY, width: 1, height: 1)
+                  present(sheet, animated: true)
+              }
+          }
+          SWIFT
+          xcrun -sdk iphoneos swiftc -swift-version 5 -parse-as-library -target arm64-apple-ios15.0 main.swift -o $APP/JEECBT
+          cat > icon.swift <<'ICON'
+          import AppKit
+          let size = NSSize(width: 1024, height: 1024)
+          let image = NSImage(size: size)
+          image.lockFocus()
+          NSGradient(starting: .darkGray, ending: .black)!.draw(in: NSRect(origin: .zero, size: size), angle: -45)
+          let text = "JEE" as NSString
+          let style: [NSAttributedString.Key: Any] = [.font: NSFont.boldSystemFont(ofSize: 400), .foregroundColor: NSColor.white]
+          let box = text.size(withAttributes: style)
+          text.draw(at: NSPoint(x: (1024 - box.width) / 2, y: (1024 - box.height) / 2), withAttributes: style)
+          image.unlockFocus()
+          let bitmap = NSBitmapImageRep(data: image.tiffRepresentation!)!
+          try! bitmap.representation(using: .png, properties: [:])!.write(to: URL(fileURLWithPath: "icon.png"))
+          ICON
+          swift icon.swift
+          sips -z 120 120 icon.png --out $APP/Icon60@2x.png
+          sips -z 152 152 icon.png --out $APP/Icon76@2x~ipad.png
+          sips -z 167 167 icon.png --out $APP/Icon83.5@2x~ipad.png
+          cat > $APP/Info.plist <<'PLIST'
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+          <key>CFBundleIdentifier</key><string>io.github.rohanh709h.jeecbt</string>
+          <key>CFBundleExecutable</key><string>JEECBT</string>
+          <key>CFBundleName</key><string>JEE CBT</string>
+          <key>CFBundleDisplayName</key><string>JEE CBT</string>
+          <key>CFBundlePackageType</key><string>APPL</string>
+          <key>CFBundleVersion</key><string>1</string>
+          <key>CFBundleShortVersionString</key><string>1.0</string>
+          <key>CFBundleSupportedPlatforms</key><array><string>iPhoneOS</string></array>
+          <key>MinimumOSVersion</key><string>15.0</string>
+          <key>LSRequiresIPhoneOS</key><true/>
+          <key>UIDeviceFamily</key><array><integer>1</integer><integer>2</integer></array>
+          <key>UILaunchScreen</key><dict/>
+          <key>UIUserInterfaceStyle</key><string>Dark</string>
+          <key>UISupportedInterfaceOrientations</key><array>
+          <string>UIInterfaceOrientationPortrait</string><string>UIInterfaceOrientationPortraitUpsideDown</string>
+          <string>UIInterfaceOrientationLandscapeLeft</string><string>UIInterfaceOrientationLandscapeRight</string></array>
+          <key>CFBundleIcons</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>Icon60</string></array></dict></dict>
+          <key>CFBundleIcons~ipad</key><dict><key>CFBundlePrimaryIcon</key><dict><key>CFBundleIconFiles</key><array><string>Icon60</string><string>Icon76</string><string>Icon83.5</string></array></dict></dict>
+          </dict></plist>
+          PLIST
+          zip -qr JEECBT.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: JEECBT-ipa
+          path: JEECBT.ipa
